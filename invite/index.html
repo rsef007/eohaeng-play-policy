@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>어행 — 친구 초대</title>
+  <meta name="description" content="어행에서 같이 낚시 기록해요. 가입할 때 친구에게 받은 초대 코드를 넣어 주세요." />
+  <meta property="og:title" content="어행에서 같이 낚시 기록해요" />
+  <meta property="og:description" content="가입할 때 친구에게 받은 초대 코드를 넣어 주세요." />
+  <style>
+    :root { color-scheme: light dark; --blue: #2563eb; }
+    body {
+      font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      max-width: 30rem;
+      margin: 0 auto;
+      padding: 2rem 1.2rem 3rem;
+    }
+    h1 { font-size: 1.45rem; line-height: 1.35; margin: 0 0 0.5rem; }
+    .lead { margin: 0 0 1.5rem; opacity: 0.85; }
+    .code {
+      display: none;
+      text-align: center;
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      background: rgba(37, 99, 235, 0.08);
+      border-radius: 14px;
+      padding: 1rem;
+      margin: 0 0 1.5rem;
+    }
+    .code small { display: block; opacity: 0.8; }
+    .code strong { font-size: 2rem; letter-spacing: 0.4em; padding-left: 0.4em; }
+    .stores { display: grid; gap: 0.6rem; margin: 0 0 1.75rem; }
+    .stores a {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #fff;
+    }
+    .stores a.alt { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
+    h2 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+    ol { padding-left: 1.2rem; margin: 0; }
+    li { margin: 0.4rem 0; }
+    .muted { font-size: 0.88rem; opacity: 0.8; }
+    footer { margin-top: 2rem; font-size: 0.85rem; opacity: 0.75; }
+  </style>
+</head>
+<body>
+  <h1>어행에서 같이 낚시 기록해요</h1>
+  <p class="lead">어행은 조과 기록·물때·출조 점수를 한곳에서 보는 낚시 일지 앱이에요. 친구에게 받은 초대 코드를 가입할 때 넣어 주세요.</p>
+
+  <div class="code" id="code">
+    <small>받은 초대 코드</small>
+    <strong id="code-value"></strong>
+  </div>
+
+  <div class="stores">
+    <a href="https://apps.apple.com/kr/app/id6784046265">App Store에서 받기</a>
+    <a class="alt" href="https://play.google.com/store/apps/details?id=com.fishing_kim.fishing_trip">Google Play에서 받기</a>
+  </div>
+
+  <h2>초대 코드 넣는 법</h2>
+  <ol>
+    <li>어행을 설치하고 로그인 화면을 열어요.</li>
+    <li>약관 동의 아래 <strong>「초대 코드가 있나요?」</strong>를 눌러 6자리 코드를 넣어요.</li>
+    <li>이미 가입했다면, 가입한 지 7일 안에 <strong>마이 → 친구 초대</strong>에서도 넣을 수 있어요.</li>
+  </ol>
+  <p class="muted">초대 코드는 한 번만 넣을 수 있어요. 친구의 첫 조과 기록이 확인되면 초대한 친구에게 초대가 인정돼요.</p>
+
+  <footer>어행 EOHAENG · <a href="../">개인정보처리방침 요약</a></footer>
+
+  <script>
+    // 링크에 ?code=ABC234 가 붙어 오면 코드를 보여 준다 (지금 앱 공유 문구에는 코드가 본문에 있고 링크엔 없음)
+    (function () {
+      var c = new URLSearchParams(location.search).get('code') || '';
+      c = c.replace(/\s/g, '').toUpperCase();
+      if (/^[A-HJKMNP-Z2-9]{6}$/.test(c)) {
+        document.getElementById('code-value').textContent = c;
+        document.getElementById('code').style.display = 'block';
+      }
+    })();
+  </script>
+</body>
+</html>
